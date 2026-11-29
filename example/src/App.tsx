@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, StyleSheet, Text, View } from 'react-native';
+import { Alert, Button, Platform, StyleSheet, Text, View } from 'react-native';
 import AppIdentity from 'react-native-app-identity';
 
 export default function App() {
@@ -27,7 +27,9 @@ export default function App() {
     try {
       await AppIdentity!.setIdentity(id);
       await refresh();
-      Alert.alert('Done ✅', `Identity changed to "${id}".`);
+      if (Platform.OS === 'android') {
+        Alert.alert('Done ✅', `Identity changed to "${id}".`);
+      }
     } catch (e: any) {
       setError(`${e.code}: ${e.message}`);
     }
