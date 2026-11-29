@@ -7,9 +7,19 @@ export const DEFAULT_IDENTITY = 'default' as const;
 
 const isNativePlatform = Platform.OS === 'android' || Platform.OS === 'ios';
 
+function forPlatform<T>(values: { android: T; ios: T; default: T }): T {
+  if (Platform.OS === 'android') {
+    return values.android;
+  }
+  if (Platform.OS === 'ios') {
+    return values.ios;
+  }
+  return values.default;
+}
+
 const LINKING_ERROR =
   "The package 'react-native-app-identity' doesn't seem to be linked. Make sure:\n\n" +
-  Platform.select({ ios: "- You have run 'pod install'\n", default: '' }) +
+  (Platform.OS === 'ios' ? "- You have run 'pod install'\n" : '') +
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo Go\n';
 
@@ -42,7 +52,7 @@ function warnIfNoAlternates(ids: string[]): void {
     return;
   }
   hasWarnedAboutSetup = true;
-  const hint = Platform.select({
+  const hint = forPlatform({
     android:
       'Add <activity-alias> entries with <meta-data android:name="react_native_app_identity.id" android:value="..." /> ' +
       'to AndroidManifest.xml (one with the value "default"), then rebuild.',
