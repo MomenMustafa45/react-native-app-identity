@@ -43,7 +43,15 @@
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "app-icon",
+    "alternate-icon",
+    "dynamic-icon",
+    "launcher-icon",
+    "app-name",
+    "activity-alias",
+    "turbo-module",
+    "new-architecture"
   ],
   "repository": {
     "type": "git",
@@ -89,7 +97,7 @@
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": ">=0.76.0"
   },
   "workspaces": [
     "example"
