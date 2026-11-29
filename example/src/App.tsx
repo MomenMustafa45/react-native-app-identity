@@ -12,12 +12,6 @@ export default function App() {
     try {
       setSupported(await AppIdentity!.isSupported());
       setIds(await AppIdentity!.getAvailableIdentities());
-      const availableIdentities = await AppIdentity!.getAvailableIdentities();
-
-      console.log(
-        '🚀 ~ App ~ AppIdentity!.getAvailableIdentities():',
-        availableIdentities
-      );
       setCurrent(await AppIdentity!.getCurrentIdentity());
     } catch (e: any) {
       setError(`${e.code}: ${e.message}`);
