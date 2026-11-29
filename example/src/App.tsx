@@ -1,50 +1,43 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Platform, StyleSheet, Text, View } from 'react-native';
-import AppIdentity from 'react-native-app-identity';
+import { Alert, Button, StyleSheet, Text, View } from 'react-native';
+import { getCapabilities, useAppIdentity } from 'react-native-app-identity';
+
+const capabilities = getCapabilities();
 
 export default function App() {
-  const [supported, setSupported] = useState<boolean | null>(null);
-  const [ids, setIds] = useState<string[]>([]);
-  const [current, setCurrent] = useState('');
-  const [error, setError] = useState('');
-
-  const refresh = useCallback(async () => {
-    try {
-      setSupported(await AppIdentity!.isSupported());
-      setIds(await AppIdentity!.getAvailableIdentities());
-      setCurrent(await AppIdentity!.getCurrentIdentity());
-    } catch (e: any) {
-      setError(`${e.code}: ${e.message}`);
-    }
-  }, []);
-
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
+  const { current, available, isSupported, isLoading, error, setIdentity } =
+    useAppIdentity();
 
   const select = async (id: string) => {
-    setError('');
-    try {
-      await AppIdentity!.setIdentity(id);
-      await refresh();
-      if (Platform.OS === 'android') {
-        Alert.alert('Done ✅', `Identity changed to "${id}".`);
-      }
-    } catch (e: any) {
-      setError(`${e.code}: ${e.message}`);
+    const ok = await setIdentity(id);
+    // iOS shows its own system alert, so only show ours where the OS doesn't
+    if (ok && !capabilities.showsSystemAlert) {
+      Alert.alert('Done ✅', `Identity changed to "${id}".`);
     }
   };
 
+  if (isLoading) {
+    return (
+      <View style={styles.container}>
+        <Text>Loading…</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
-      <Text>supported: {String(supported)}</Text>
-      <Text>available: {ids.join(', ')}</Text>
+      <Text>supported: {String(isSupported)}</Text>
+      <Text>can change name: {String(capabilities.canChangeName)}</Text>
+      <Text>available: {available.join(', ')}</Text>
       <Text style={styles.current}>current: {current}</Text>
-      {ids.map((id) => (
+      {available.map((id) => (
         <Button key={id} title={`Switch to ${id}`} onPress={() => select(id)} />
       ))}
       <Button title="Unknown id (error test)" onPress={() => select('Nope')} />
-      {!!error && <Text style={styles.error}>{error}</Text>}
+      {error && (
+        <Text style={styles.error}>
+          {error.code}: {error.message}
+        </Text>
+      )}
     </View>
   );
 }
