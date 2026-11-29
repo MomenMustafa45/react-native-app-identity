@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_cairo_background">#9E2D2D</color>
+    <color name="ic_launcher_giza_background">#2D4E9E</color>
+    <color name="ic_launcher_alexandria_background">#6F9E2D</color>
+    <color name="ic_launcher_benha_background">#9E2D90</color>
+    <color name="ic_launcher_portsaid_background">#2D9E8B</color>
+    <color name="ic_launcher_suez_background">#9E6A2D</color>
+    <color name="ic_launcher_damietta_background">#492D9E</color>
+    <color name="ic_launcher_mansoura_background">#329E2D</color>
+    <color name="ic_launcher_zagazig_background">#9E2D53</color>
+    <color name="ic_launcher_kafrelsheikh_background">#2D749E</color>
+    <color name="ic_launcher_tanta_background">#949E2D</color>
+    <color name="ic_launcher_shibinelkom_background">#862D9E</color>
+    <color name="ic_launcher_damanhur_background">#2D9E65</color>
+    <color name="ic_launcher_ismailia_background">#9E452D</color>
+    <color name="ic_launcher_benisuef_background">#2D379E</color>
+    <color name="ic_launcher_faiyum_background">#589E2D</color>
+    <color name="ic_launcher_minya_background">#9E2D78</color>
+    <color name="ic_launcher_asyut_background">#2D999E</color>
+    <color name="ic_launcher_sohag_background">#9E812D</color>
+    <color name="ic_launcher_qena_background">#612D9E</color>
+    <color name="ic_launcher_aswan_background">#2D9E40</color>
+    <color name="ic_launcher_luxor_background">#9E2D3C</color>
+    <color name="ic_launcher_hurghada_background">#2D5C9E</color>
+    <color name="ic_launcher_kharga_background">#7D9E2D</color>
+    <color name="ic_launcher_marsamatruh_background">#9D2D9E</color>
+    <color name="ic_launcher_arish_background">#2D9E7D</color>
+    <color name="ic_launcher_eltor_background">#9E5C2D</color>
+</resources>
