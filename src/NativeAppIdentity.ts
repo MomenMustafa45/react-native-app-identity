@@ -13,7 +13,7 @@ export interface Spec extends TurboModule {
   isSupported(): Promise<boolean>;
   getAvailableIdentities(): Promise<string[]>;
   getCurrentIdentity(): Promise<string>;
-  setIdentity(id: string): Promise<void>;
+  setIdentity(identityId: string): Promise<void>;
 }
 
 // `get` (not `getEnforcing`): returns null instead of throwing, so the public
