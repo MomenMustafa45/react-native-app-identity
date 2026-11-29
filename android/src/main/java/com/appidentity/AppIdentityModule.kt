@@ -62,16 +62,16 @@ class AppIdentityModule(reactContext: ReactApplicationContext) :
     }
   }
 
-  override fun setIdentity(id: String, promise: Promise) {
+  override fun setIdentity(identityId: String, promise: Promise) {
     if (!hasDefault) {
       rejectUnsupported(promise)
       return
     }
-    val target = identities.firstOrNull { it.id == id }
+    val target = identities.firstOrNull { it.id == identityId }
     if (target == null) {
       promise.reject(
         E_UNKNOWN_IDENTITY,
-        "Unknown identity \"$id\". Available: ${identities.joinToString { it.id }}",
+        "Unknown identity \"$identityId\". Available: ${identities.joinToString { it.id }}",
       )
       return
     }
