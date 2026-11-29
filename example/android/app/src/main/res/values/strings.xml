@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">AppIdentityExample</string>
+    <string name="app_identity_sunset">Identity Sunset</string>
+    <string name="app_identity_ocean">Identity Ocean</string>
 </resources>

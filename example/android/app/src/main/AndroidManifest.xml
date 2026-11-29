@@ -12,8 +12,7 @@
       android:usesCleartextTraffic="${usesCleartextTraffic}"
       android:supportsRtl="true">
 
-      <!-- No LAUNCHER intent-filter here: the identity aliases below are the launcher entries.
-           exported="true" stays so the CLI can still start MainActivity directly. -->
+
       <activity
         android:name=".MainActivity"
         android:label="@string/app_name"
@@ -46,7 +45,7 @@
         android:name=".MainActivitySunset"
         android:enabled="false"
         android:exported="true"
-        android:label="Identity Sunset"
+        android:label="@string/app_identity_sunset"
         android:icon="@mipmap/ic_launcher_sunset"
         android:roundIcon="@mipmap/ic_launcher_sunset_round"
         android:targetActivity=".MainActivity">
@@ -61,7 +60,7 @@
         android:name=".MainActivityOcean"
         android:enabled="false"
         android:exported="true"
-        android:label="Identity Ocean"
+        android:label="@string/app_identity_ocean"
         android:icon="@mipmap/ic_launcher_ocean"
         android:roundIcon="@mipmap/ic_launcher_ocean_round"
         android:targetActivity=".MainActivity">
