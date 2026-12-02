@@ -315,6 +315,44 @@ export const IDENTITY_META: Record<IdentityId, { label: string; image: number }>
 
 Launcher icons can't be read from JavaScript, so keep small preview copies in your app's assets.
 
+### Best practice: when to switch
+
+> [!IMPORTANT]
+> **Switch identities only from a user action, like a settings screen, and give a short heads-up first on Android. Never switch silently at app startup.**
+>
+> On some Android launchers, switching briefly closes the app or removes its home-screen shortcut. That's fine when the user just chose a new icon and knows what's happening, but confusing if it happens on its own while they're opening the app.
+
+On iOS, the system already shows its own confirmation alert, so no extra heads-up is needed. On Android, ask before switching:
+
+```tsx
+import { Alert } from 'react-native';
+import { getCapabilities, type IdentityId } from 'react-native-app-identity';
+
+const capabilities = getCapabilities();
+
+function confirmAndSwitch(
+  id: IdentityId,
+  setIdentity: (id: IdentityId) => Promise<boolean>
+) {
+  if (capabilities.showsSystemAlert) {
+    // iOS: the system confirms the change itself
+    setIdentity(id);
+    return;
+  }
+  // Android: some launchers close the app or remove its home-screen shortcut
+  Alert.alert(
+    'Change app icon?',
+    'The app may close for a moment, and you may need to add it to your home screen again.',
+    [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Change', onPress: () => setIdentity(id) },
+    ]
+  );
+}
+```
+
+The one exception to "never at startup" is a one-time **recovery** after an app update, for example resetting users whose identity was removed. See the [FAQ](#faq) on removing identities.
+
 ---
 
 ## Typed identity IDs
@@ -477,7 +515,7 @@ No. iOS reads the name from the signed app bundle, and there's no API to change 
 <details>
 <summary><b>Android: the app closes right after switching</b></summary>
 
-Some launchers (for example on Samsung, Xiaomi, Huawei/Honor devices) refresh their entries and close the app when a launcher component changes. That's launcher behavior, not a crash. Reopening the app shows the new identity. Home-screen shortcuts to the app may also be removed on some launchers.
+Some launchers (for example on Samsung, Xiaomi, Huawei/Honor devices) refresh their entries and close the app when a launcher component changes. That's launcher behavior, not a crash. Reopening the app shows the new identity. Home-screen shortcuts to the app may also be removed on some launchers. To avoid surprising users, switch only from a settings screen with a short heads-up; see [Best practice: when to switch](#best-practice-when-to-switch).
 </details>
 
 <details>
