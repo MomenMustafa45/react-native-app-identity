@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.1.1](https://github.com/MomenMustafa45/react-native-app-identity/compare/v0.1.0...v0.1.1) (2026-12-02)
+
 # 0.1.0 (2026-11-29)
 
 ### Bug Fixes
